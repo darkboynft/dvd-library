@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biblioteca de DVDs - Frutiger Aero</title>
+    <meta name="description" content="Biblioteca interactiva de DVDs con estilo Frutiger Aero, filtros avanzados y navegación.">
+    <!-- Google Fonts Nunito / Montserrat / Segoe UI look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script src="./assets/movies.js"></script>
+    <script src="./assets/app.js"></script>
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <!-- Background Bubbles Effect typical of Frutiger Aero -->
+    <div class="bubble-container">
+      <div class="bubble bubble-1"></div>
+      <div class="bubble bubble-2"></div>
+      <div class="bubble bubble-3"></div>
+      <div class="bubble bubble-4"></div>
+      <div class="bubble bubble-5"></div>
+      <div class="bubble bubble-6"></div>
+    </div>
+
+    <!-- Main Aero Glass Container -->
+    <div class="aero-container">
+      <header class="header">
+        <div class="logo-area">
+          <div class="logo-orb">
+            <svg viewBox="0 0 64 64" width="40" height="40">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="#faefef" stroke-width="2" opacity="0.8"/>
+              <circle cx="32" cy="32" r="16" fill="none" stroke="#9ceff2" stroke-width="2" />
+              <circle cx="32" cy="32" r="6" fill="#faefef"/>
+            </svg>
+          </div>
+          <h1>Biblioteca de DVDs</h1>
+        </div>
+        <p class="subtitle">Colección interactiva al estilo de los años 2000</p>
+      </header>
+
+      <!-- Advanced Filter Controls -->
+      <section class="controls-container">
+        <!-- Cabecera de filtros exclusiva para móvil -->
+        <div class="mobile-controls-header">
+          <h3>Filtros y Búsqueda</h3>
+          <button id="closeMobileFiltersBtn" class="close-mobile-filters-btn" title="Cerrar filtros">&times;</button>
+        </div>
+        <div class="search-wrapper">
+          <input type="text" id="searchBar" placeholder="Buscar por título, director, reparto..." />
+          <span class="search-icon">🔍</span>
+        </div>
+        
+        <div class="filters-grid">
+          <div class="filter-wrapper">
+            <label for="categoryFilter">Categoría principal</label>
+            <select id="categoryFilter">
+              <option value="">Cargando...</option>
+            </select>
+          </div>
+
+          <div class="filter-wrapper">
+            <label for="subCategoryFilter">Subcategoría</label>
+            <select id="subCategoryFilter">
+              <option value="">Cargando...</option>
+            </select>
+          </div>
+
+          <div class="filter-wrapper">
+            <label for="yearFilter">Año de estreno</label>
+            <select id="yearFilter">
+              <option value="">Cargando...</option>
+            </select>
+          </div>
+
+          <div class="filter-wrapper">
+            <label for="orderFilter">Ordenar por</label>
+            <select id="orderFilter">
+              <option value="title-asc">Título (A-Z)</option>
+              <option value="title-desc">Título (Z-A)</option>
+              <option value="year-desc">Año (Más recientes)</option>
+              <option value="year-asc">Año (Más antiguos)</option>
+              <option value="rating-desc">Calificación (Mayor-Menor)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="controls-footer">
+          <span id="moviesCount" class="movies-count">Calculando películas...</span>
+          <div class="controls-footer-buttons">
+            <button id="clearFiltersBtn" class="clear-btn">Limpiar Filtros</button>
+            <button id="applyFiltersBtn" class="apply-btn">Ver Resultados</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grid container -->
+      <main id="root"></main>
+
+      <footer class="main-footer">
+        <p>&copy; 2026 VHS/DVD Library - Frutiger Aero Edition. Creado con ❤️ en Castellano.</p>
+      </footer>
+    </div>
+
+    <!-- Modal para detalles (Popup Overlay) -->
+    <div id="modalOverlay" class="modal-overlay">
+      <div class="modal-navprev" id="modalNavPrev" title="Película anterior (Flecha Izquierda)">
+        <span class="nav-arrow">&#8249;</span>
+      </div>
+      
+      <div class="modal-container">
+        <button id="modalCloseBtn" class="modal-close-btn" title="Cerrar (Esc)">&times;</button>
+        <div id="modalContent" class="modal-content-wrapper">
+          <!-- Dinámico en app.js -->
+        </div>
+      </div>
+
+      <div class="modal-navnext" id="modalNavNext" title="Película siguiente (Flecha Derecha)">
+        <span class="nav-arrow">&#8250;</span>
+      </div>
+    </div>
+
+    <!-- Botón flotante de filtros para móviles -->
+    <button id="mobileFilterBtn" class="mobile-filter-btn" title="Abrir filtros">
+      <span class="fab-icon">🔍</span>
+      <span class="fab-text">Filtros</span>
+    </button>
+  </body>
+</html>

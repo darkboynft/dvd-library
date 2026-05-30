@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <!-- Background Glassy Blue Sphere -->
+    <radialGradient id="sphereGrad" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#faefef" />
+      <stop offset="20%" stop-color="#9ceff2" />
+      <stop offset="50%" stop-color="#35bcde" />
+      <stop offset="85%" stop-color="#1299ca" />
+      <stop offset="100%" stop-color="#0a5976" />
+    </radialGradient>
+    
+    <!-- DVD Metallic sheen -->
+    <linearGradient id="metalSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faefef" stop-opacity="0.9"/>
+      <stop offset="25%" stop-color="#6fd7ec" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#faefef" stop-opacity="0.9"/>
+      <stop offset="75%" stop-color="#9ceff2" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#1299ca" stop-opacity="0.8"/>
+    </linearGradient>
+    
+    <!-- Glossy Overlay -->
+    <linearGradient id="glossGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#faefef" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#faefef" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#faefef" stop-opacity="0"/>
+    </linearGradient>
+    
+    <!-- Drop Shadow -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1299ca" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Blue Glassy Base Sphere -->
+  <circle cx="32" cy="32" r="28" fill="url(#sphereGrad)" filter="url(#shadow)" />
+
+  <!-- Silver DVD Disc -->
+  <circle cx="32" cy="32" r="18" fill="url(#metalSheen)" stroke="#faefef" stroke-width="0.5" />
+  
+  <!-- DVD Inner Hole -->
+  <circle cx="32" cy="32" r="6" fill="#1299ca" stroke="#faefef" stroke-width="0.5" />
+  <circle cx="32" cy="32" r="3" fill="#0a5976" />
+
+  <!-- Shiny Rainbow Reflective DVDs Rays -->
+  <path d="M 32 32 L 48 20 A 18 18 0 0 1 50 32 Z" fill="#9ceff2" opacity="0.3" />
+  <path d="M 32 32 L 16 44 A 18 18 0 0 1 14 32 Z" fill="#6fd7ec" opacity="0.3" />
+
+  <!-- Top Gloss Highlight -->
+  <ellipse cx="32" cy="14" rx="20" ry="10" fill="url(#glossGrad)" />
+  
+  <!-- Bubble Highlight -->
+  <circle cx="16" cy="18" r="3" fill="#faefef" opacity="0.6" />
+</svg>
