@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const subCategoryFilter = document.getElementById('subCategoryFilter');
   const yearFilter = document.getElementById('yearFilter');
   const orderFilter = document.getElementById('orderFilter');
+  const genreFilter = document.getElementById('genreFilter');
   const moviesCount = document.getElementById('moviesCount');
   const clearFiltersBtn = document.getElementById('clearFiltersBtn');
   
@@ -78,11 +79,13 @@ document.addEventListener('DOMContentLoaded', () => {
     applyFiltersAndSort();
     
     // Attach main action listeners
+    // Attach main action listeners
     searchBar.addEventListener('input', applyFiltersAndSort);
     categoryFilter.addEventListener('change', applyFiltersAndSort);
     subCategoryFilter.addEventListener('change', applyFiltersAndSort);
     yearFilter.addEventListener('change', applyFiltersAndSort);
     orderFilter.addEventListener('change', applyFiltersAndSort);
+    genreFilter.addEventListener('change', applyFiltersAndSort);
     
     clearFiltersBtn.addEventListener('click', resetAllFilters);
 
@@ -147,6 +150,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const years = [...new Set(movies.map(m => m.year).filter(y => y > 0))].sort((a, b) => b - a);
     yearFilter.innerHTML = '<option value="">Todos los años</option>' + 
       years.map(y => `<option value="${y}">${y}</option>`).join('');
+
+    // Extract unique genres
+    const genres = [...new Set(movies.map(m => m.genres || []).flat().filter(Boolean))].sort();
+    genreFilter.innerHTML = '<option value="">Todos los géneros</option>' + 
+      genres.map(g => `<option value="${g}">${g}</option>`).join('');
   };
 
   // Main Filtering and Sorting Logic
@@ -155,6 +163,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const selectedCategory = categoryFilter.value;
     const selectedSubCategory = subCategoryFilter.value;
     const selectedYear = yearFilter.value;
+    const selectedGenre = genreFilter.value;
     const activeSort = orderFilter.value;
 
     // Apply filtering
@@ -172,7 +181,10 @@ document.addEventListener('DOMContentLoaded', () => {
       // Year matching
       const matchesYear = !selectedYear || m.year === parseInt(selectedYear);
 
-      return matchesSearch && matchesCategory && matchesSubCategory && matchesYear;
+      // Genre matching
+      const matchesGenre = !selectedGenre || (m.genres && m.genres.includes(selectedGenre));
+
+      return matchesSearch && matchesCategory && matchesSubCategory && matchesYear && matchesGenre;
     });
 
     // Apply sorting
@@ -219,6 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
     categoryFilter.value = '';
     subCategoryFilter.value = '';
     yearFilter.value = '';
+    genreFilter.value = '';
     orderFilter.value = 'title-asc';
     applyFiltersAndSort();
   };
@@ -344,12 +357,7 @@ document.addEventListener('DOMContentLoaded', () => {
     modalContent.innerHTML = '';
 
     // Backdrop blurry image
-    if (movie.backdrop) {
-      const backdrop = document.createElement('div');
-      backdrop.className = 'backdrop-glass-bg';
-      backdrop.style.backgroundImage = `url(${movie.backdrop})`;
-      modalContent.appendChild(backdrop);
-    }
+    
 
     // Detail layout grid
     const detailGrid = document.createElement('div');
